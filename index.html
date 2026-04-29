@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="SOCT FX - Komunitas Trading Forex Indonesia. Edukasi trading forex mendalam dari dasar hingga strategi advanced. Belajar teknikal analysis, fundamental, risk management, dan psychology trading.">
+    <title>SOCT FX — Komunitas Trading Forex | Education & Community</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Russo+One&family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Inter:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- Preloader -->
+    <div id="preloader">
+        <video class="preloader-video" autoplay muted loop playsinline>
+            <source src="assets/images/loading.mp4" type="video/mp4">
+        </video>
+    </div>
+
+    <!-- Spray Paint Cursor Effect Canvas -->
+    <canvas id="spray-canvas"></canvas>
+
+    <!-- Navigation -->
+    <nav id="navbar" class="navbar">
+        <div class="nav-container">
+            <a href="#home" class="nav-logo">
+                <img src="assets/images/logo.png" alt="SOCT FX" class="logo-icon-img">
+                <span class="logo-text">
+                    <span class="logo-main">SOCT FX</span>
+                    <span class="logo-sub">TRADING COMMUNITY</span>
+                </span>
+            </a>
+            <ul class="nav-menu" id="nav-menu">
+                <li><a href="#home" class="nav-link active">Home</a></li>
+                <li><a href="#about" class="nav-link">Tentang</a></li>
+                <li><a href="#featured" class="nav-link">Featured</a></li>
+                <li><a href="#modules" class="nav-link">Modul</a></li>
+                <li><a href="#gallery" class="nav-link">Gallery</a></li>
+                <li><a href="#founder" class="nav-link">Founder</a></li>
+                <li><a href="#testimonials" class="nav-link">Realita</a></li>
+                <li><a href="#contact" class="nav-link">Kontak</a></li>
+            </ul>
+            <div class="nav-actions">
+                <button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark/light mode">
+                    <!-- Moon icon (shown in default/light mode — click to go dark) -->
+                    <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+                    </svg>
+                    <!-- Sun icon (shown in dark mode — click to go light) -->
+                    <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="5" />
+                        <line x1="12" y1="1" x2="12" y2="3" />
+                        <line x1="12" y1="21" x2="12" y2="23" />
+                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
+                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
+                        <line x1="1" y1="12" x2="3" y2="12" />
+                        <line x1="21" y1="12" x2="23" y2="12" />
+                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
+                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
+                    </svg>
+                </button>
+                <button class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section — Antimatter-inspired clean design -->
+    <section id="home" class="hero hero-light">
+        <!-- Watermark background text -->
+        <div class="hero-watermark" aria-hidden="true">SOCT FX</div>
+
+        <div class="hero-body">
+            <div class="hero-left">
+                <h1 class="hero-title-am">
+                    <span class="hero-title-line">Mastering Forex Trading</span>
+                    <span class="hero-title-line hero-title-italic">That Matters.</span>
+                </h1>
+
+                <a href="#modules" class="hero-cta-am" id="hero-cta-btn">
+                    <span>Mulai Belajar</span>
+                    <span class="cta-arrow">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M5 12h14M12 5l7 7-7 7" />
+                        </svg>
+                    </span>
+                </a>
+
+                <p class="hero-desc-am">Komunitas edukasi trading forex terdepan.<br>
+                    Belajar dari dasar hingga strategi advanced dengan<br>
+                    metode terstruktur dan mendalam.</p>
+            </div>
+
+            <div class="hero-right">
+                <canvas id="particle-sphere" width="600" height="600"></canvas>
+            </div>
+        </div>
+
+        <div class="hero-indicators-panel">
+            <div class="indicator-zone" id="indicator-combined">
+                <div class="indicator-header-line">
+                    <span class="ind-hdr-item">MACD(5,13,9)</span>
+                    <span class="ind-hdr-val macd-val">-4.9672</span>
+                    <span class="ind-hdr-val macd-val">-6.6060</span>
+                    <span class="ind-hdr-item">RSI(250)</span>
+                    <span class="ind-hdr-val rsi-val">50.47</span>
+                    <span class="ind-hdr-item">MA(1)</span>
+                    <span class="ind-hdr-val ma-val">4786.0130</span>
+                </div>
+                <canvas id="canvas-indicators"></canvas>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">// TENTANG KAMI</span>
+                <h2 class="section-title">
+                    <span class="graffiti-word">Komunitas</span> Trading
+                    <span class="elegant-word">Terpercaya</span>
+                </h2>
+            </div>
+            <div class="about-grid">
+                <div class="about-image">
+                    <img src="assets/images/featured-module-old.png" alt="SOCT FX Trading Setup" loading="lazy">
+                    <div class="image-frame"></div>
+                    <div class="about-tag">
+                        <span class="tag-graffiti">SINCE</span>
+                        <span class="tag-year">2024</span>
+                    </div>
+                </div>
+                <div class="about-content">
+                    <div class="about-text">
+                        <p class="lead">SOCT FX lahir dari keinginan untuk menciptakan komunitas trading yang
+                            <strong>transparan</strong>, <strong>edukatif</strong>, dan menjunjung tinggi
+                            <strong>manajemen risiko</strong> yang benar.
+                        </p>
+                        <p>Kami percaya bahwa trading forex bukan tentang cepat kaya, melainkan sebuah skill yang perlu
+                            dipelajari secara mendalam dan terstruktur. Dari pemahaman dasar pasar hingga strategi
+                            advanced, semua modul dirancang untuk membentuk trader yang disiplin dan profitable.</p>
+                        <p>Di SOCT FX, kamu tidak hanya belajar teori — kamu akan mendapatkan pemahaman mendalam tentang
+                            bagaimana pasar bekerja, bagaimana institusi besar bergerak, dan bagaimana mengelola emosi
+                            saat trading.</p>
+                    </div>
+                    <div class="about-features">
+                        <div class="feature-item">
+                            <div class="feature-icon">📚</div>
+                            <div>
+                                <h4>Kurikulum Terstruktur</h4>
+                                <p>Materi disusun dari dasar hingga advanced secara sistematis</p>
+                            </div>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-icon">🛡️</div>
+                            <div>
+                                <h4>Risk Management First</h4>
+                                <p>Fokus utama pada proteksi modal dan manajemen risiko</p>
+                            </div>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-icon">🧠</div>
+                            <div>
+                                <h4>Trading Psychology</h4>
+                                <p>Membangun mental dan mindset trader profesional</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Module Section -->
+    <section id="featured" class="featured section">
+        <div class="container">
+            <div class="section-header centered">
+                <span class="section-tag">// MODUL UNGGULAN</span>
+                <h2 class="section-title">
+                    <span class="graffiti-word">Membaca</span> Candlestick
+                    <span class="elegant-word">Chart</span>
+                </h2>
+                <p class="section-desc">Modul paling fundamental yang wajib dikuasai setiap trader. Pahami bahasa pasar
+                    melalui pola-pola candlestick.</p>
+            </div>
+            <div class="featured-showcase">
+                <div class="featured-image-wrap">
+                    <div class="ft-glow"></div>
+                    <img src="assets/images/featured-module.png" alt="Candlestick Chart - Featured Module"
+                        class="featured-image" loading="lazy">
+                    <div class="ft-badge">
+                        <span>⭐</span>
+                        <span>MOST POPULAR</span>
+                    </div>
+                    <div class="level-tag">
+                        <span class="level-label">Level</span>
+                        <span class="level-value">Beginner</span>
+                    </div>
+                </div>
+                <div class="featured-details">
+                    <div class="ft-rating">
+                        <div class="stars">★★★★★</div>
+                        <span class="rating-text">4.9/5 (324 member review)</span>
+                    </div>
+                    <h3 class="ft-title">Membaca Candlestick Chart</h3>
+                    <p class="ft-desc">Candlestick chart adalah fondasi dari analisa teknikal. Modul ini mengajarkan
+                        cara membaca setiap candlestick, memahami body dan wick, mengenali pola-pola bullish dan
+                        bearish, serta mengaplikasikannya dalam keputusan trading sehari-hari.</p>
+                    <div class="ft-features-grid">
+                        <div class="ft-feature">
+                            <div class="ft-feature-icon">🕯️</div>
+                            <span class="ft-feature-title">Pola Dasar</span>
+                            <span class="ft-feature-desc">Doji, Hammer, Engulfing</span>
+                        </div>
+                        <div class="ft-feature">
+                            <div class="ft-feature-icon">📊</div>
+                            <span class="ft-feature-title">Multi Timeframe</span>
+                            <span class="ft-feature-desc">M15 sampai Daily</span>
+                        </div>
+                        <div class="ft-feature">
+                            <div class="ft-feature-icon">🎯</div>
+                            <span class="ft-feature-title">Entry Signal</span>
+                            <span class="ft-feature-desc">Konfirmasi pattern</span>
+                        </div>
+                        <div class="ft-feature">
+                            <div class="ft-feature-icon">📈</div>
+                            <span class="ft-feature-title">Live Examples</span>
+                            <span class="ft-feature-desc">Contoh real market</span>
+                        </div>
+                    </div>
+                    <div class="ft-topics">
+                        <h4>Topik yang Dipelajari:</h4>
+                        <div class="topic-list">
+                            <div class="topic-item active">
+                                <span class="topic-name">Anatomi Candlestick</span>
+                                <span class="topic-badge">Lesson 1</span>
+                            </div>
+                            <div class="topic-item">
+                                <span class="topic-name">Bullish Patterns</span>
+                                <span class="topic-badge">Lesson 2</span>
+                            </div>
+                            <div class="topic-item">
+                                <span class="topic-name">Bearish Patterns</span>
+                                <span class="topic-badge">Lesson 3</span>
+                            </div>
+                            <div class="topic-item">
+                                <span class="topic-name">Reversal vs Continuation</span>
+                                <span class="topic-badge">Lesson 4</span>
+                            </div>
+                            <div class="topic-item">
+                                <span class="topic-name">Praktik di Chart Real</span>
+                                <span class="topic-badge">Lesson 5</span>
+                            </div>
+                        </div>
+                    </div>
+                    <a href="#modules" class="btn btn-primary btn-lg">
+                        <span>Lihat Semua Modul</span>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path d="M5 12h14M12 5l7 7-7 7" />
+                        </svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modules Section -->
+    <section id="modules" class="modules section">
+        <div class="container">
+            <div class="section-header centered">
+                <span class="section-tag">// MODUL EDUKASI</span>
+                <h2 class="section-title">
+                    <span class="graffiti-word">Materi</span> Pembelajaran
+                    <span class="elegant-word">Lengkap</span>
+                </h2>
+                <p class="section-desc">Dari pemula hingga advanced, kuasai setiap aspek trading forex dengan modul yang
+                    terstruktur.</p>
+            </div>
+
+            <!-- Module Filter -->
+            <div class="module-filter" id="module-filter">
+                <!-- Filter buttons will be populated from API -->
+            </div>
+
+            <!-- Module Grid - populated from API -->
+            <div class="module-grid" id="module-grid">
+                <div style="text-align:center;color:var(--text-muted);grid-column:1/-1;padding:60px 0;">
+                    <span style="font-size:2rem;display:block;margin-bottom:8px;">📊</span>
+                    Memuat modul...
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery" class="gallery section">
+        <div class="container">
+            <div class="section-header centered">
+                <span class="section-tag">// GALLERY</span>
+                <h2 class="section-title">
+                    <span class="graffiti-word">Trading</span> Setup &
+                    <span class="elegant-word">Community</span>
+                </h2>
+            </div>
+            <div class="gallery-grid">
+                <div class="gallery-item gallery-m1">
+                    <img src="assets/images/featured-module.png" alt="Candlestick Patterns" loading="lazy">
+                    <div class="gallery-overlay">
+                        <span class="gallery-caption">Candlestick Patterns</span>
+                    </div>
+                </div>
+                <div class="gallery-item gallery-m2">
+                    <img src="assets/images/trading-setup.png" alt="Trading Setup" loading="lazy">
+                    <div class="gallery-overlay">
+                        <span class="gallery-caption">Pro Trading Setup</span>
+                    </div>
+                </div>
+                <div class="gallery-item gallery-m3">
+                    <img src="assets/images/mitra.jpg" alt="Mitra SOCT FX" loading="lazy">
+                    <div class="gallery-overlay">
+                        <span class="gallery-caption">Mitra</span>
+                    </div>
+                </div>
+                <div class="gallery-item gallery-m4">
+                    <img src="assets/images/gallery-4.png" alt="Market Analysis" loading="lazy">
+                    <div class="gallery-overlay">
+                        <span class="gallery-caption">SOCT Community</span>
+                    </div>
+                </div>
+                <div class="gallery-item gallery-m5">
+                    <img src="assets/images/gallery-community.png" alt="Community SOCT FX" loading="lazy">
+                    <div class="gallery-overlay">
+                        <span class="gallery-caption">SOCT Community</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Founder Section -->
+    <section id="founder" class="founder section">
+        <div class="container">
+            <div class="section-header centered">
+                <span class="section-tag">// FOUNDER</span>
+                <h2 class="section-title">
+                    <span class="graffiti-word">The</span> Man Behind
+                    <span class="elegant-word">SOCT FX</span>
+                </h2>
+            </div>
+            <div class="founder-card">
+                <div class="founder-layout">
+                    <!-- Photo Side -->
+                    <div class="founder-photo-wrap">
+                        <div class="founder-photo-frame">
+                            <img src="assets/images/founder.jpg" alt="Gunung Herdian - Founder SOCT FX"
+                                class="founder-photo" loading="lazy">
+                        </div>
+                        <div class="founder-badge">
+                            <span class="founder-badge-text">FOUNDER</span>
+                        </div>
+                    </div>
+
+                    <!-- Info Side -->
+                    <div class="founder-info">
+                        <div class="founder-name-block">
+                            <h3 class="founder-name">Gunung Herdian</h3>
+                            <span class="founder-role">Founder & Head Educator — SOCT FX</span>
+                        </div>
+
+                        <div class="founder-quote">
+                            <p class="quote-text">"Pasar tidak pernah menghargai siapa yang paling pintar, tapi siapa
+                                yang paling disiplin. Jangan cari kekayaan instan di chart — bangun skill, bangun
+                                mental, dan biarkan waktu bekerja untuk lo."</p>
+                        </div>
+
+                        <div class="founder-stats">
+                            <div class="founder-stat">
+                                <span class="stat-label">Asal</span>
+                                <span class="stat-value">Ponorogo</span>
+                            </div>
+                            <div class="founder-stat">
+                                <span class="stat-label">Trading Since</span>
+                                <span class="stat-value">2017</span>
+                            </div>
+                            <div class="founder-stat">
+                                <span class="stat-label">Pengalaman</span>
+                                <span class="stat-value">9+ Tahun</span>
+                            </div>
+                            <div class="founder-stat">
+                                <span class="stat-label">Fokus</span>
+                                <span class="stat-value">Forex & Gold</span>
+                            </div>
+                        </div>
+
+                        <div class="founder-philosophy">
+                            <p class="philosophy-text">Dari Ponorogo ke pasar global — perjalanan trading bukan tentang
+                                seberapa cepat lo sampai, tapi seberapa kuat pondasi yang lo bangun. Sejak 2017, satu
+                                hal yang gak pernah berubah: <strong>disiplin di atas segalanya</strong>. Gue percaya
+                                setiap orang bisa jadi trader yang profitable, asal mau jujur sama diri sendiri dan
+                                berhenti cari shortcut.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="testimonials section">
+        <div class="container">
+            <div class="section-header centered">
+                <span class="section-tag">// REALITA TRADING</span>
+                <h2 class="section-title">Realita Trading</h2>
+            </div>
+            <div class="testimonial-slider" id="testimonial-slider">
+                <div class="testimonial-track">
+                    <div class="testimonial-card">
+                        <div class="testi-stars">🔥🔥🔥</div>
+                        <p class="testi-text">"Lo masih nanya 'pair apa yang bagus hari ini?' — itu artinya lo belum
+                            ngerti trading. Yang lo cari bukan pair yang bagus, tapi SKILL yang bagus. Pair apapun sama
+                            aja kalau lo masih trading kayak orang buta. Berhenti cari jalan pintas. Duduk, belajar, dan
+                            bangun fondasi lo dari nol."</p>
+                        <div class="testi-author">
+                            <img src="assets/images/logo.png" alt="SOCT FX" class="testi-avatar-img">
+                            <div>
+                                <strong>SOCT FX</strong>
+                                <span>Technikal & Fundamental</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="testimonial-card">
+                        <div class="testi-stars">🔥🔥🔥</div>
+                        <p class="testi-text">"MC bukan musibah — MC itu cermin. Dia nunjukin siapa lo yang sebenarnya:
+                            serakah, gak disiplin, dan gak punya plan. Lo revenge trading bukan karena pengen balik
+                            modal, tapi karena ego lo gak terima kalah. Selama lo masih dikendalikan emosi, market akan
+                            terus jadi tempat lo buang duit."</p>
+                        <div class="testi-author">
+                            <img src="assets/images/logo.png" alt="SOCT FX" class="testi-avatar-img">
+                            <div>
+                                <strong>SOCT FX</strong>
+                                <span>Technikal & Fundamental</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="testimonial-card">
+                        <div class="testi-stars">🔥🔥🔥</div>
+                        <p class="testi-text">"Lo deposit 1 juta terus pasang lot 1.0 — itu bukan trading, itu judi.
+                            Bedanya trader sama penjudi cuma satu: RISK MANAGEMENT. Kalau lo gak bisa jaga modal, lo gak
+                            layak trading. Titik. Gak peduli se-jago apapun analisa lo, tanpa money management, lo cuma
+                            nunggu giliran MC."</p>
+                        <div class="testi-author">
+                            <img src="assets/images/logo.png" alt="SOCT FX" class="testi-avatar-img">
+                            <div>
+                                <strong>SOCT FX</strong>
+                                <span>Technikal & Fundamental</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="testimonial-card">
+                        <div class="testi-stars">🔥🔥🔥</div>
+                        <p class="testi-text">"Semua orang mau jadi full-time trader, tapi gak ada yang mau ngerasain
+                            2–3 tahun loss, belajar tiap hari, dan ngerasa bodoh terus-menerus. Lo mau hasilnya, tapi
+                            gak mau prosesnya. Trading itu bukan ATM. Ini skill yang butuh ribuan jam screen time. Kalau
+                            lo belum siap, jangan ngaku trader."</p>
+                        <div class="testi-author">
+                            <img src="assets/images/logo.png" alt="SOCT FX" class="testi-avatar-img">
+                            <div>
+                                <strong>SOCT FX</strong>
+                                <span>Technikal & Fundamental</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="testimonial-card">
+                        <div class="testi-stars">🔥🔥🔥</div>
+                        <p class="testi-text">"Lo tau kenapa lo loss terus? Bukan karena market jahat. Bukan karena
+                            broker curang. Tapi karena lo MALAS belajar dan terlalu sombong untuk ngaku salah. Lo
+                            ganti-ganti strategi tiap minggu, gak pernah journaling, gak pernah evaluasi. Terus nyalahin
+                            market? Lucu. Yang harus berubah itu LO, bukan market-nya."</p>
+                        <div class="testi-author">
+                            <img src="assets/images/logo.png" alt="SOCT FX" class="testi-avatar-img">
+                            <div>
+                                <strong>SOCT FX</strong>
+                                <span>Technikal & Fundamental</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="slider-controls">
+                    <button class="slider-btn prev" id="slider-prev" aria-label="Previous testimonial">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path d="M19 12H5M12 19l-7-7 7-7" />
+                        </svg>
+                    </button>
+                    <div class="slider-dots" id="slider-dots"></div>
+                    <button class="slider-btn next" id="slider-next" aria-label="Next testimonial">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path d="M5 12h14M12 5l7 7-7 7" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact section">
+        <div class="container">
+            <div class="contact-grid">
+                <div class="contact-info">
+                    <div class="section-header">
+                        <span class="section-tag">// GABUNG KOMUNITAS</span>
+                        <h2 class="section-title">
+                            <span class="graffiti-word">Join</span>
+                            <span class="elegant-word">SOCT FX</span>
+                        </h2>
+                    </div>
+                    <p class="contact-desc">Bergabung dengan komunitas trader terbaik. Dapatkan akses ke semua modul
+                        edukasi, diskusi harian, dan mentoring session.</p>
+                    <div class="contact-details">
+                        <div class="contact-item">
+                            <div class="contact-icon">💬</div>
+                            <div>
+                                <strong>Telegram Group</strong>
+                                <p>@soct_fx_community</p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-icon">📱</div>
+                            <div>
+                                <strong>WhatsApp</strong>
+                                <p>+62 812-3456-7890</p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-icon">📧</div>
+                            <div>
+                                <strong>Email</strong>
+                                <p>admin@soctfx.com</p>
+                            </div>
+                        </div>
+
+                    </div>
+                    <div class="social-links">
+                        <a href="#" class="social-link" aria-label="Instagram">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                                <path
+                                    d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
+                            </svg>
+                        </a>
+                        <a href="#" class="social-link" aria-label="Telegram">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                                <path
+                                    d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z" />
+                            </svg>
+                        </a>
+                        <a href="#" class="social-link" aria-label="YouTube">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                                <path
+                                    d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
+                            </svg>
+                        </a>
+                        <a href="#" class="social-link" aria-label="Twitter/X">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                                <path
+                                    d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+                <div class="contact-form-wrap">
+                    <form class="contact-form" id="contact-form">
+                        <h3 class="form-title">Kirim Pesan</h3>
+                        <div class="form-group">
+                            <input type="text" id="form-name" placeholder="Nama Lengkap" required>
+                            <label for="form-name">Nama</label>
+                        </div>
+                        <div class="form-group">
+                            <input type="email" id="form-email" placeholder="Email" required>
+                            <label for="form-email">Email</label>
+                        </div>
+                        <div class="form-group">
+                            <input type="tel" id="form-phone" placeholder="No. WhatsApp">
+                            <label for="form-phone">WhatsApp</label>
+                        </div>
+                        <div class="form-group">
+                            <select id="form-subject">
+                                <option value="">Pilih Topik</option>
+                                <option value="join">Gabung Komunitas</option>
+                                <option value="mentoring">Request Mentoring</option>
+                                <option value="materi">Tanya Materi</option>
+                                <option value="kerjasama">Kerjasama</option>
+                                <option value="lainnya">Lainnya</option>
+                            </select>
+                            <label for="form-subject">Topik</label>
+                        </div>
+                        <div class="form-group">
+                            <textarea id="form-message" placeholder="Tulis pesan kamu..." rows="4" required></textarea>
+                            <label for="form-message">Pesan</label>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-block">
+                            <span>Kirim Pesan</span>
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z" />
+                            </svg>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <div class="footer-logo">
+                        <img src="assets/images/logo.png" alt="SOCT FX" class="logo-icon-img">
+                        <span class="logo-text">
+                            <span class="logo-main">SOCT FX</span>
+                            <span class="logo-sub">TRADING COMMUNITY</span>
+                        </span>
+                    </div>
+                    <p>Komunitas edukasi trading forex terdepan. Belajar dengan metode terstruktur, fokus pada risk
+                        management, dan bangun mindset trader profesional.</p>
+                </div>
+                <div class="footer-links">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#about">Tentang Kami</a></li>
+                        <li><a href="#featured">Featured Module</a></li>
+                        <li><a href="#modules">Semua Modul</a></li>
+                        <li><a href="#gallery">Gallery</a></li>
+                        <li><a href="#contact">Kontak</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Kategori Materi</h4>
+                    <ul>
+                        <li><a href="#modules">Dasar Forex</a></li>
+                        <li><a href="#modules">Teknikal Analysis</a></li>
+                        <li><a href="#modules">Fundamental Analysis</a></li>
+                        <li><a href="#modules">Risk Management</a></li>
+                        <li><a href="#modules">Trading Psychology</a></li>
+                        <li><a href="#modules">Strategy & Method</a></li>
+                    </ul>
+                </div>
+                <div class="footer-newsletter">
+                    <h4>Newsletter</h4>
+                    <p>Dapatkan update modul terbaru & analisis market mingguan langsung di inbox kamu.</p>
+                    <form class="newsletter-form">
+                        <input type="email" placeholder="Email kamu..." required>
+                        <button type="submit" aria-label="Subscribe">→</button>
+                    </form>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 SOCT FX Trading Community. All rights reserved.</p>
+                <p>Built with 📊 & 🎯 — Trade Smart, Not Hard</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top -->
+    <button id="back-to-top" class="back-to-top" aria-label="Back to top">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 19V5M5 12l7-7 7 7" />
+        </svg>
+    </button>
+
+    <!-- Module Detail Modal -->
+    <div class="modal-overlay" id="module-modal">
+        <div class="modal-content">
+            <button class="modal-close" id="module-modal-close" aria-label="Close">✕</button>
+            <div id="module-modal-body">
+                <!-- Populated by JS -->
+            </div>
+        </div>
+    </div>
+
+    <script src="data.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>
