@@ -1758,6 +1758,34 @@ ul {
     transform: translateY(-4px);
 }
 
+.social-link-telegram {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 24px;
+    background: var(--surface-glass-hover);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-xl);
+    color: var(--text-secondary);
+    font-family: var(--font-body);
+    font-weight: 600;
+    font-size: 0.9rem;
+    transition: var(--transition);
+    text-decoration: none;
+}
+
+.social-link-telegram svg {
+    flex-shrink: 0;
+    fill: currentColor;
+}
+
+.social-link-telegram:hover {
+    background: rgba(155, 107, 255, 0.1);
+    border-color: var(--green);
+    color: var(--green);
+    transform: translateY(-4px);
+}
+
 .contact-form-wrap {
     background: var(--bg-card);
     border: 1px solid var(--border-subtle);
@@ -1873,7 +1901,7 @@ ul {
 
 .footer-grid {
     display: grid;
-    grid-template-columns: 1.5fr 1fr 1fr 1.5fr;
+    grid-template-columns: 1.5fr 1fr 1fr;
     gap: 40px;
     padding-bottom: 40px;
     border-bottom: 1px solid rgba(255, 255, 255, 0.05);

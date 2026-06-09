@@ -731,13 +731,54 @@ document.addEventListener('DOMContentLoaded', () => {
         e.preventDefault();
         const btn = contactForm.querySelector('.btn');
         const originalContent = btn.innerHTML;
-        btn.innerHTML = '<span>✓ Terkirim!</span>';
-        btn.style.background = 'linear-gradient(135deg, var(--gold), var(--gold-dark))';
-        setTimeout(() => {
-            btn.innerHTML = originalContent;
-            btn.style.background = '';
-            contactForm.reset();
-        }, 3000);
+        
+        // Ambil data dari input form
+        const name = document.getElementById('form-name').value;
+        const email = document.getElementById('form-email').value;
+        const whatsapp = document.getElementById('form-phone').value;
+        const subject = document.getElementById('form-subject').value;
+        const message = document.getElementById('form-message').value;
+
+        // Ubah tombol menjadi status mengirim
+        btn.innerHTML = '<span>Mengirim...</span>';
+        btn.style.pointerEvents = 'none';
+
+        // Kirim request ke FormSubmit AJAX endpoint
+        fetch('https://formsubmit.co/ajax/adminsoctfx@gmail.com', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'Accept': 'application/json'
+            },
+            body: JSON.stringify({
+                Nama: name,
+                Email: email,
+                WhatsApp: whatsapp,
+                Topik: subject || 'Lainnya/Tidak memilih',
+                Pesan: message
+            })
+        })
+        .then(response => {
+            if (response.ok) {
+                btn.innerHTML = '<span>✓ Terkirim!</span>';
+                btn.style.background = 'linear-gradient(135deg, var(--gold), var(--gold-dark))';
+                contactForm.reset();
+            } else {
+                throw new Error('Gagal mengirim pesan');
+            }
+        })
+        .catch(err => {
+            console.error('Error:', err);
+            btn.innerHTML = '<span>✕ Gagal Mengirim!</span>';
+            btn.style.background = 'linear-gradient(135deg, #ff4d4d, #cc0000)';
+        })
+        .finally(() => {
+            setTimeout(() => {
+                btn.innerHTML = originalContent;
+                btn.style.background = '';
+                btn.style.pointerEvents = '';
+            }, 3000);
+        });
     });
 
     // ============================================
